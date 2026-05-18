@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>step5_test</title>
+        <style>
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                max-width: 32em;
+            }
+            th,
+            td {
+                border: 1px solid #ccc;
+                padding: 0.5em 0.75em;
+                text-align: left;
+            }
+            td:last-child {
+                width: 5em;
+                text-align: center;
+                white-space: nowrap;
+            }
+            #output tr.highlight td {
+                background-color: #fff9c4;
+                box-shadow: inset 0 0 0 1px #fbc02d;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>テキストの表示</h1>
+        <p>
+            <label for="textInput">入力:</label>
+            <input type="text" id="textInput" placeholder="ここにテキストを入力">
+            <button type="button" id="showBtn">表示</button>
+            <button type="button" id="bgBtn">背景色を変更</button>
+        </p>
+        <p>一覧</p>
+        <table>
+            <tbody id="output"></tbody>
+        </table>
+        <script src="step5.js"></script>
+    </body>
+</html>

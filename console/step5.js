@@ -2,12 +2,18 @@ const textInput = document.getElementById('textInput');
 const showBtn = document.getElementById('showBtn');
 const bgBtn = document.getElementById('bgBtn');
 const output = document.getElementById('output');
+const displayArea = document.getElementById('displayArea');
 
 const MAX_ROWS = 3;
-const BG_COLORS = ['lightblue', 'lightgreen', 'lightcoral'];
+const DISPLAY_AREA_COLORS = ['lightblue', 'lightgreen', 'lightcoral'];
 
 let addCount = 0;
-let bgColorIndex = -1;
+let displayAreaColorIndex = -1;
+
+function cycleDisplayAreaColor() {
+    displayAreaColorIndex = (displayAreaColorIndex + 1) % DISPLAY_AREA_COLORS.length;
+    displayArea.style.backgroundColor = DISPLAY_AREA_COLORS[displayAreaColorIndex];
+}
 
 function syncShowButton() {
     showBtn.hidden = addCount >= 3;
@@ -19,6 +25,9 @@ showBtn.addEventListener('click', () => {
         alert('入力値が空です');
         return;
     }
+
+    cycleDisplayAreaColor();
+    displayArea.textContent = value;
 
     textInput.value = '';
     textInput.focus();
@@ -35,6 +44,8 @@ showBtn.addEventListener('click', () => {
         tr.remove();
         addCount = Math.max(0, addCount - 1);
         syncShowButton();
+        const highlighted = output.querySelector('tr.highlight td');
+        displayArea.textContent = highlighted?.textContent ?? '';
     });
 
     tdAction.appendChild(delBtn);
@@ -56,8 +67,7 @@ showBtn.addEventListener('click', () => {
 });
 
 bgBtn.addEventListener('click', () => {
-    bgColorIndex = (bgColorIndex + 1) % BG_COLORS.length;
-    document.body.style.backgroundColor = BG_COLORS[bgColorIndex];
+    cycleDisplayAreaColor();
 });
 
 for (let i = 1; i <= 5; i += 1) {

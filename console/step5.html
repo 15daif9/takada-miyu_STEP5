@@ -24,6 +24,19 @@
                 background-color: #fff9c4;
                 box-shadow: inset 0 0 0 1px #fbc02d;
             }
+            .display-area {
+                max-width: 32em;
+                min-height: 2.5em;
+                margin: 0.75em 0 1.25em;
+                padding: 0.75em 1em;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                background-color: #f9f9f9;
+            }
+            .display-area:empty::before {
+                content: '（まだ表示する値がありません）';
+                color: #888;
+            }
         </style>
     </head>
     <body>
@@ -32,8 +45,10 @@
             <label for="textInput">入力:</label>
             <input type="text" id="textInput" placeholder="ここにテキストを入力">
             <button type="button" id="showBtn">表示</button>
-            <button type="button" id="bgBtn">背景色を変更</button>
+            <button type="button" id="bgBtn">表示エリアの色を変更</button>
         </p>
+        <p>表示エリア</p>
+        <div id="displayArea" class="display-area" aria-live="polite"></div>
         <p>一覧</p>
         <table>
             <tbody id="output"></tbody>
